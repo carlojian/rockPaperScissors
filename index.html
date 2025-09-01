@@ -37,14 +37,21 @@
                 console.log("Computer's Choice: " + getMoveName(compMove))
             }
 
-            let playAgain = prompt("Would you like to play again?")
+            playAgain()
+        }
 
-            if (playAgain == "yes") {
-                playGame = true
-            }
-
-            else {
-                playGame = false
+        function playAgain(){
+            while (true){
+                let choice = prompt("Would you like to play again?")
+                if (choice == "yes") {
+                    playGame = true;
+                    break
+                }
+                else if (choice == "no"){
+                    playGame = false;
+                    break
+                }
+                console.log("Would you like to play again? (yes or no)")
             }
         }
 
@@ -75,6 +82,7 @@
                 }
 
             choice = prompt("Please enter rock, paper or scissors")
+            userInput = choice
             }
         }
 
