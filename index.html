@@ -7,6 +7,79 @@
 </head>
 <body>
     <script>
+
+        let playGame = true;
+
+        while (playGame == true){
+            startGame()
+        }
+
+        function startGame(){
+            console.log("Welcome to Rock Paper Scissors")
+            let playerMove = prompt("your move:..")
+            let compMove = generateComputerChoice()
+            let result = determineRoundWinner(compMove, playerMove)
+
+            if (result == true){
+                console.log("You win")
+                console.log("Your Choice: " + playerMove)
+                console.log("Computer's Choice: " + compMove)
+            }
+            else {
+                console.log("You lose")
+                console.log("Your Choice: " + playerMove)
+                console.log("Computer's Choice: " + compMove)
+            }
+
+            let playAgain = prompt("Would you like to play again?")
+
+            if (playAgain == "yes") {
+                playGame = true
+            }
+
+            else {
+                playGame = false
+            }
+        }
+
+       function generateComputerChoice(){
+
+            computerChoice = Math.floor(Math.random() * 3) + 1
+            //1 = rock, 2 = paper, 3 = scissors
+            return computerChoice
+       }
+
+       function determineRoundWinner(compMove,playerMove){
+
+            // 1 = rock, 2 = paper, 3 = scissors
+            if (compMove == 1 & playerMove == 1) {
+                return false;
+            }
+            else if (compMove == 1 & playerMove == 2) {
+                return true;
+            }
+            else if (compMove == 1 & playerMove == 3) {
+                return false;
+            }
+            else if (compMove == 2 & playerMove == 1) {
+                return false;
+            }
+            else if (compMove == 2 & playerMove == 2) {
+                return false;
+            }
+            else if (compMove == 2 & playerMove == 3) {
+                return true;
+            }
+            else if (compMove == 3 & playerMove == 1) {
+                return true;
+            }
+            else if (compMove == 3 & playerMove == 2) {
+                return false;
+            }
+            else if (compMove == 3 & playerMove == 3) {
+                return false;
+            }
+       }
     </script>
 </body>
 </html>
