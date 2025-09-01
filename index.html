@@ -9,26 +9,32 @@
     <script>
 
         let playGame = true;
+        let playerMove = 0;
+        let userInput = "";
 
         while (playGame == true){
             startGame()
         }
 
+
         function startGame(){
             console.log("Welcome to Rock Paper Scissors")
-            let playerMove = prompt("your move:..")
+            userInput = prompt("your move:..")
+
+            playerMove = validatePlayerChoice(userInput)
+
             let compMove = generateComputerChoice()
             let result = determineRoundWinner(compMove, playerMove)
 
             if (result == true){
                 console.log("You win")
-                console.log("Your Choice: " + playerMove)
-                console.log("Computer's Choice: " + compMove)
+                console.log("Your Choice: " + userInput)
+                console.log("Computer's Choice: " + getMoveName(compMove))
             }
             else {
                 console.log("You lose")
-                console.log("Your Choice: " + playerMove)
-                console.log("Computer's Choice: " + compMove)
+                console.log("Your Choice: " + userInput)
+                console.log("Computer's Choice: " + getMoveName(compMove))
             }
 
             let playAgain = prompt("Would you like to play again?")
@@ -42,14 +48,44 @@
             }
         }
 
-       function generateComputerChoice(){
+        function getMoveName(compMove){
+            if (compMove == 1){
+                return "rock"
+            }
+            else if (compMove == 2){
+                return "paper"
+            }
+            else if (compMove == 3){
+                return "scissors"
+            }
+        }
+
+        function validatePlayerChoice(choice) {
+
+            while (true){
+
+                if (choice == "rock"){
+                    return 1
+                }
+                if (choice == "paper"){
+                    return 2
+                }
+                if (choice == "scissors"){
+                    return 3
+                }
+
+            choice = prompt("Please enter rock, paper or scissors")
+            }
+        }
+
+        function generateComputerChoice(){
 
             computerChoice = Math.floor(Math.random() * 3) + 1
             //1 = rock, 2 = paper, 3 = scissors
             return computerChoice
-       }
+        }
 
-       function determineRoundWinner(compMove,playerMove){
+        function determineRoundWinner(compMove,playerMove){
 
             // 1 = rock, 2 = paper, 3 = scissors
             if (compMove == 1 & playerMove == 1) {
