@@ -6,86 +6,98 @@
     <title>Document</title>
 </head>
 <body>
+
+    <div id="app"></div>
+
     <script>
 
-        let playGame = true;
-        let playerMove = 0;
         let userInput = "";
+        let computerScore = 0;
+        let playerScore = 0;
 
-        while (playGame == true){
-            startGame()
-        }
+        introductoryMessage = document.createElement("div")
+        introductoryMessage.textContent = "Welcome to Rock Paper Scissors!"
+        app.appendChild(introductoryMessage)
+
+        displayResult = document.createElement("div")
+        displayResult.textContent = ""
+        app.appendChild(displayResult)
+
+
+        displayPlayerMove = document.createElement("div")
+        displayPlayerMove.textContent = "Your Move: "
+        app.appendChild(displayPlayerMove)
+        
+        displayComputerMove = document.createElement("div")
+        displayComputerMove.textContent = "Computer's Move: "
+        app.appendChild(displayComputerMove)
+
+
 
 
         function startGame(){
-            console.log("Welcome to Rock Paper Scissors")
-            userInput = prompt("your move:..")
-
-            playerMove = validatePlayerChoice(userInput)
-
+         
             let compMove = generateComputerChoice()
             let result = determineRoundWinner(compMove, playerMove)
 
             if (result == true){
-                console.log("You win")
-                console.log("Your Choice: " + userInput)
-                console.log("Computer's Choice: " + getMoveName(compMove))
+                displayResult.textContent = "You Win!"
+                displayPlayerMove.textContent = "Your Move: " + userInput
+                displayComputerMove.textContent = "Computer's Move: " + getMoveName(compMove)
+                playerScore += 1
+                results.textContent = `Computer score: ${computerScore}, Player Score ${playerScore}`
+                displayWinner(playerScore, computerScore)
+            }
+            else if (result == "tie"){
+                displayResult.textContent = "It's a tie!"
+                displayPlayerMove.textContent = "Your Move: " + userInput
+                displayComputerMove.textContent = "Computer's Move: " + getMoveName(compMove)
+                results.textContent = `Computer score: ${computerScore}, Player Score ${playerScore}`
+                displayWinner(playerScore, computerScore)
             }
             else {
-                console.log("You lose")
-                console.log("Your Choice: " + userInput)
-                console.log("Computer's Choice: " + getMoveName(compMove))
+                displayResult.textContent = "You Lose!"
+                displayPlayerMove.textContent = "Your Move: " + userInput
+                displayComputerMove.textContent = "Computer's Move: " + getMoveName(compMove)
+                computerScore += 1
+                results.textContent = `Computer score: ${computerScore}, Player Score ${playerScore}`
+                displayWinner(playerScore, computerScore)
             }
 
-            playAgain()
-        }
+        function displayWinner(playerscore, computerscore){
+            if (playerscore == 5){
+                displayWinnerDiv = document.createElement("div")
+                displayWinnerDiv.textContent = "Player Wins!"
+                app.appendChild(displayWinnerDiv)
+                
+                playGame = false 
+            }
+            else if (computerscore == 5){
+                displayWinnerDiv = document.createElement("div")
+                displayWinnerDiv.textContent = "Computer Wins!"
+                app.appendChild(displayWinnerDiv)
 
-        function playAgain(){
-            while (true){
-                let choice = prompt("Would you like to play again?")
-                if (choice == "yes") {
-                    playGame = true;
-                    break
-                }
-                else if (choice == "no"){
-                    playGame = false;
-                    break
-                }
-                console.log("Would you like to play again? (yes or no)")
+                playGame = false 
             }
         }
 
+            
+        }
+
+        // converts computer's choice (integer) into a string
         function getMoveName(compMove){
             if (compMove == 1){
-                return "rock"
+                return "Rock"
             }
             else if (compMove == 2){
-                return "paper"
+                return "Paper"
             }
             else if (compMove == 3){
-                return "scissors"
+                return "Scissors"
             }
         }
 
-        function validatePlayerChoice(choice) {
-
-            while (true){
-
-                if (choice == "rock"){
-                    return 1
-                }
-                if (choice == "paper"){
-                    return 2
-                }
-                if (choice == "scissors"){
-                    return 3
-                }
-
-            choice = prompt("Please enter rock, paper or scissors")
-            userInput = choice
-            }
-        }
-
+        // generates a random number from 1 to 10
         function generateComputerChoice(){
 
             computerChoice = Math.floor(Math.random() * 3) + 1
@@ -97,7 +109,7 @@
 
             // 1 = rock, 2 = paper, 3 = scissors
             if (compMove == 1 & playerMove == 1) {
-                return false;
+                return "tie";
             }
             else if (compMove == 1 & playerMove == 2) {
                 return true;
@@ -109,7 +121,7 @@
                 return false;
             }
             else if (compMove == 2 & playerMove == 2) {
-                return false;
+                return "tie";
             }
             else if (compMove == 2 & playerMove == 3) {
                 return true;
@@ -121,9 +133,42 @@
                 return false;
             }
             else if (compMove == 3 & playerMove == 3) {
-                return false;
+                return "tie";
             }
        }
+
+       const rockButton = document.createElement("button")
+       rockButton.textContent = "Rock"
+       rockButton.addEventListener("click", () => {playerMove = 1
+        userInput = "Rock";
+        startGame();
+    })
+
+       const paperButton = document.createElement("button")
+       paperButton.textContent = "Paper"   
+       paperButton.addEventListener("click", () => {playerMove = 2
+        userInput = "Paper"
+        startGame()
+    })
+
+       const scissorsButton = document.createElement("button")
+       scissorsButton.textContent = "Scissors"
+       scissorsButton.addEventListener("click", () => {playerMove = 3
+        userInput = "Scissors"
+        startGame()
+    })
+
+       app.appendChild(rockButton)
+       app.appendChild(paperButton)
+       app.appendChild(scissorsButton)
+
+       results = document.createElement("div")
+       results.textContent = `Computer score: ${computerScore}, Player Score ${playerScore}`
+       app.appendChild(results)
+
+
+
+
     </script>
 </body>
 </html>
